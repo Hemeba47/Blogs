@@ -1,6 +1,6 @@
 import { pgTable, serial, text } from "drizzle-orm/pg-core"
 
-export const notes = pgTable("blogs", {
+export const blogs = pgTable("blogs", {
   id: serial("id").primaryKey(),
   title: text("content").notNull(),
   author: text("author").notNull(),
