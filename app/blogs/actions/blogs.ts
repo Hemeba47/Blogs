@@ -8,7 +8,7 @@ export const createBlog = async (formData: FormData) => {
   const id = Number(formData.get("id"))
   const title = formData.get("title") as string
   const author= formData.get("author") as string
-  const url = "http://localhost:3000" + `/blogs/${id}`
+  const url = "https://blogs-puce-eta.vercel.app/" + `/blogs/${id}`
   const likes = 0
   await addBlog(title, author, url, likes)
   revalidatePath("/blogs")
