@@ -11,12 +11,12 @@ const blogs = [
   { id: 1, 
     title: "Plogi", 
     author: "Marjukka", 
-    url: "https://localhost:3000/blogs/1", 
+    url: "https://blogs-me-08ad.vercel.app/blogs/1", 
     likes: 0 },
   { id: 2, 
     title: "Kehonrakennus-päiväkirjani", 
     author: "Joonatan",
-    url: "https://localhost:3000/blogs/2", 
+    url: "https://blogs-me-08ad.vercel.app/blogs/2", 
     likes: 0 },
 ];
 let nextId = 3
