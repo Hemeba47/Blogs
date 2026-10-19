@@ -17,11 +17,11 @@ export const createBlog = async (formData: FormData) => {
 
 export const newLike = async (formData: FormData) => {
   const id = Number(formData.get("id"))
-  //const likes = Number(formData.get("likes"))
+  const likes = Number(formData.get("likes"))
   //const title = formData.get("title") as string
   //const author = formData.get("author") as string
   //const url = formData.get("url") as string
-  await submitLike(id)
+  await submitLike(id, likes)
   revalidatePath(`/blogs/${id}`)
   revalidatePath("/blogs/")
 }
