@@ -10,7 +10,6 @@ const Blogs = async ({
   const query = await searchParams
   const filterValue = query.filter || ""
   const blogs = await getBlogs(filterValue);
-  await mostLikedFirst();
 
   return (
   
