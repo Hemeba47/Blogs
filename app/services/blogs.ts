@@ -1,4 +1,4 @@
-import { desc, eq, ilike, sql} from "drizzle-orm";
+import { count, desc, eq, ilike, sql} from "drizzle-orm";
 import { db } from "../../db"
 import { blogs } from "../../db/schema"
 
@@ -31,8 +31,32 @@ export const getBlogs = async (searchParams?: string) => {
 })
 };
 
-export const addBlog = async (title: string, author: string, url: string, likes: number) => {
-  await db.insert(blogs).values({ title, author, url, likes })
+
+
+export const addBlog = async (title: string, author: string, likes: number) => {
+  // 1. Tallennetaan blogi antamalla url-kentälle väliaikainen arvo,
+  // jotta .notNull() -rajoitus ei aiheuta virhettä.
+  const [newBlog] = await db
+    .insert(blogs)
+    .values({
+      title: title,
+      author: author,
+      url: "",
+      likes: likes,
+    })
+    .returning({ id: blogs.id });
+
+  // 2. Muodostetaan lopullinen URL-osoite luodun ID:n avulla
+  const blogUrl = "https://blogs-puce-eta.vercel.app/" + `/blogs/${blogs.id}` ;
+
+  // 3. Päivitetään väliaikaisen url-osoitteen tilalle oikea osoite
+  const [updatedBlog] = await db
+    .update(blogs)
+    .set({ url: blogUrl })
+    .where(eq(blogs.id, newBlog.id))
+    .returning();
+
+  return updatedBlog;
 };
 
 export const getBlogById = async (id: number) => {
