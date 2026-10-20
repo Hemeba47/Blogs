@@ -5,12 +5,11 @@ import { revalidatePath } from "next/cache"
 import { addBlog, submitLike, filterBlogs } from "../../services/blogs"
 
 export const createBlog = async (formData: FormData) => {
-  const id = Number(formData.get("id"))
+  //const id = Number(formData.get("id"))
   const title = formData.get("title") as string
   const author= formData.get("author") as string
-  const url = "https://blogs-puce-eta.vercel.app/" + `/blogs/${id}`
   const likes = 0
-  await addBlog(title, author, url, likes)
+  await addBlog(title, author, likes)
   revalidatePath("/blogs")
   redirect("/blogs")
 }
