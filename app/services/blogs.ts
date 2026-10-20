@@ -1,21 +1,34 @@
-import { count, desc, eq, ilike, sql} from "drizzle-orm";
+import { desc, eq, ilike, sql} from "drizzle-orm";
 import { db } from "../../db"
 import { blogs } from "../../db/schema"
 
+//export const mosttLikedFirst = (): Blog[] => { 
+  // Sort by the likes parameter in descending order
+  //blogs.sort((a, b) => b.likes - a.likes);
+  //return blogs
+//};
+
 // Filtering of blogs by title (not case-insensitive)
 export const filterBlogs = async (searchParams: string) => {
-  const filteredBlogs = await db.query.blogs.findMany({
+  const filteredBlogs = db.query.blogs.findMany({
   where: ilike(blogs.title, `%${searchParams}%`),
-})
+  orderBy: [
+      desc(blogs.likes)
+    ],
+  })
   console.log (filteredBlogs);
   return filteredBlogs;
 };
 
-export const getBlogs = async (searchParams: string) => {
+export const getBlogs = async (searchParams?: string) => {
   if (searchParams) {
     return filterBlogs(searchParams)
   }
-  return db.query.blogs.findMany()
+  return db.query.blogs.findMany({
+    orderBy: [
+      desc(blogs.likes)
+    ],
+})
 };
 
 export const addBlog = async (title: string, author: string, url: string, likes: number) => {
@@ -39,19 +52,3 @@ export const submitLike = async (id: number, likes: number) => {
      .where(eq(blogs.id, id))
   }
 };
-
-export const mostLikedFirst = async () => {
-  return await db.query.blogs.findMany({
-    orderBy: (blogs, { desc, sql }) => [
-      desc(sql`CAST(${blogs.likes} AS INTEGER)`)
-    ],
-  });
-};
-
-//export const mosttLikedFirst = (): Blog[] => { 
-  // Sort by the likes parameter in descending order
-  //blogs.sort((a, b) => b.likes - a.likes);
-  //return blogs
-//};
-
-
