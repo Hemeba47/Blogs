@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { getBlogs, mostLikedFirst, filterBlogs} from "../services/blogs"
+import { getBlogs, filterBlogs} from "../services/blogs"
 import { searchBlogs } from "./actions/blogs"
 
 const Blogs = async ({ 
