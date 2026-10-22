@@ -1,6 +1,8 @@
-import { count, desc, eq, ilike, sql} from "drizzle-orm";
+import { desc, eq, ilike, sql} from "drizzle-orm";
 import { db } from "../../db"
-import { blogs } from "../../db/schema"
+import { blogs, users } from "../../db/schema"
+
+
 
 //export const mosttLikedFirst = (): Blog[] => { 
   // Sort by the likes parameter in descending order
@@ -31,9 +33,10 @@ export const getBlogs = async (searchParams?: string) => {
 })
 };
 
-
-
 export const addBlog = async (title: string, author: string, likes: number) => {
+  //väliaikainen random käyttäjänvalinta
+  const user = await db.query.users.findFirst({ orderBy: sql`RANDOM` })
+   if (!user) {throw new Error("No users found in the database to assign the blog to.")};
   // 1. Tallennetaan blogi antamalla url-kentälle väliaikainen arvo,
   // jotta .notNull() -rajoitus ei aiheuta virhettä.
   const [newBlog] = await db
@@ -43,6 +46,7 @@ export const addBlog = async (title: string, author: string, likes: number) => {
       author: author,
       url: "",
       likes: likes,
+      userId: user.id
     })
     .returning({ id: blogs.id });
 
