@@ -7,12 +7,15 @@ export const getUsers = async () => {
 }
 
 
-export const getUserWithBlogs = async (id: number) => {
+
+export const getUsernameWithBlogs = async (username: string) => {
   return db.query.users.findFirst({
-    where: eq(users.id, id),
+    where: eq(users.username, username),
     with: { blogs: true },
   })
 }
+
+
 
 export const getNotesByUserId = async (userId: number) => {
   return db.select().from(blogs).where(eq(blogs.userId, userId))
