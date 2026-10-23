@@ -1,4 +1,4 @@
-import { eq, sql } from "drizzle-orm";
+import { eq, ilike, sql } from "drizzle-orm";
 import { db } from "../../db"
 import { users, blogs } from "../../db/schema"
 
@@ -6,18 +6,24 @@ export const getUsers = async () => {
   return db.query.users.findMany()
 }
 
-
-
-export const getUsernameWithBlogs = async (username: string) => {
+// Haetaan käyttäjä ja hänen bloginsa yhdellä kyselyllä käyttäjänimen perusteella
+export const getUserWithBlogsByUsername = async (username: string) => {
   return db.query.users.findFirst({
-    where: eq(users.username, username),
-    with: { blogs: true },
-  })
-}
+    where: ilike(users.username, username),
+    with: {
+      blogs: true,
+    },
+  });
+};
 
 
 
-export const getNotesByUserId = async (userId: number) => {
+
+
+
+
+
+export const getUserWithBlogs = async (userId: number) => {
   return db.select().from(blogs).where(eq(blogs.userId, userId))
 }
 
