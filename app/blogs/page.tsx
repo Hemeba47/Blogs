@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { getBlogs } from "../services/blogs"
-import { searchBlogs } from "./actions/blogs"
+import { searchBlogs } from "../actions/blogs"
 
 const Blogs = async ({ 
   searchParams,
