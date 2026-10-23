@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation"
 import { getBlogById } from "../../services/blogs"
-import { newLike } from "../actions/blogs"
+import { newLike } from "../../actions/blogs"
 
 const blogPage = async ({ params }: { params: Promise<{ id: string}> }) => {
     const { id } = await params
