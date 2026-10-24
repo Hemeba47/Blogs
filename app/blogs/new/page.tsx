@@ -4,7 +4,7 @@ import { useActionState} from "react"
 import { createBlog } from "../../actions/blogs"
 
 const NewBlog = () => {
-  const [state, formAction] = useActionState(createBlog, {error: ""})
+  const [state, formAction] = useActionState(createBlog, {error: "", title: ""})
   return (
     <div>
       <br/>
