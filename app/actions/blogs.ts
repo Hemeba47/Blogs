@@ -12,9 +12,11 @@ export const createBlog = async (formData: FormData) => {
   }
   //const id = Number(formData.get("id"))
   const title = formData.get("title") as string
-  const author= formData.get("author") as string
+  //if (!title || title.length < 5) {
+  //  throw new Error("Blog title must be at least 5 characters long")
+  //}
   const likes = 0
-  await addBlog(title, author, likes)
+  await addBlog(title, likes)
   revalidatePath("/blogs")
   redirect("/blogs")
 }
