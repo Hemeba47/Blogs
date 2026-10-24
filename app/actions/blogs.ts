@@ -6,7 +6,7 @@ import { addBlog, submitLike, filterBlogs } from "../services/blogs"
 import { auth } from "@/auth"
 
 export const createBlog = async (
-  prevState: { error: string },
+  prevState: { error: string; title?: string },
   formData: FormData) => {
   const session = await auth()
   if (!session) {
@@ -14,8 +14,12 @@ export const createBlog = async (
   }
   //const id = Number(formData.get("id"))
   const title = formData.get("title") as string
+  
   if (!title || title.length < 5) {
-    return { error: "Blog title must be at least 5 characters long"}
+    return { 
+      error: "Blog title must be at least 5 characters long",
+      title: title // Lähetetään kirjoitettu arvo takaisin lomakkeelle
+    }
   }
   const likes = 0
   await addBlog(title, likes)
