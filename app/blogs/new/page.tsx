@@ -9,7 +9,7 @@ const NewBlog = () => {
     <div>
       <br/>
       <h2>Create a new blog</h2>
-      <form action={formAction}>
+      <form action={formAction} noValidate>
         <div>
           <label>
             Title 
