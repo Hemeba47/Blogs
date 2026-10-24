@@ -1,6 +1,5 @@
 import { createBlog } from "../../actions/blogs"
 
-
 const NewBlog = () => {
   return (
     <div>
@@ -10,14 +9,8 @@ const NewBlog = () => {
         <div>
           <label>
             Title 
-            <input type="text" name="title" required />
+            <input type="text" name="title" required minLength={5} />
           </label>
-        </div>
-        <div>          
-          <label>
-             Author 
-            <input type="text" name="author" required />
-            </label>
         </div>
       <button type="submit">Create</button>
       </form>
